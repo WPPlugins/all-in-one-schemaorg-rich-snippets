@@ -4,7 +4,7 @@ Donate link: http://www.brainstormforce.com
 Tags: Review, Event, Organization, People, Product, Recipe, Software Application, Video, rdfa, rich snippet, schema.org, schema, microdata, microformat, SERP, Google, Yahoo, Bing
 Requires at least: 3.0
 Tested up to: 3.5.1
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,8 +87,11 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 
 == Changelog ==
 
+= 1.0.1 =
+* Minor Bugs Fixes
+
 = 1.0 =
 * Initial Release.
 
 == Upgrade Notice ==
-N/A
+Please update your plugin, new release contains some minor bugs fixes.

@@ -222,7 +222,7 @@ function display_rich_snippet($content) {
 		if(trim($product_status) != "")
 			$product .= '<tr class="tbl-bsf-tr"><td class="tbl-bsf-td">Availability : </td><td class="tbl-bsf-td"><span property="v:availability" content="'.$product_status.'">'.$availability.'</span></td></tr>';		
 		if(trim($product_image) != "")
-			$product .= '<tr class="tbl-bsf-tr"><td colspan="2" class="tbl-bsf-td"><img src="'.$product_image.'" rel="v:image" /></td></tr>';
+			$product .= '<tr class="tbl-bsf-tr"><td colspan="2" class="tbl-bsf-td"><img src="'.$product_image.'" itemprop="image" /></td></tr>';
 		$product .= '</table></div>';
 		return $product;
 	}
@@ -273,17 +273,18 @@ function display_rich_snippet($content) {
 		if(trim($software_image) != "")
 			$software .= '<tr class="tbl-bsf-tr"><td rowspan="7" style="padding:5px; width:180px;"><img width="180" height="180" src="'.$software_image.'" itemprop="image" /></td></tr>';	
 		if(trim($software_rating) != "")
-			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Rating : <span itemprop="ratingValue">'.$software_rating.'</span></td></tr>';
+			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Rating : <div itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating"><span itemprop="ratingValue">'.$software_rating.'</span></div></td></tr>';
 		if(trim($software_name) != "")
 			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Name : <span itemprop="name">'.$software_name.'</span></td></tr>';
 		if(trim($software_os) != "")
 			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Operating System : <span itemprop="operatingSystems">'.$software_os.'</span></td></tr>';		
 		if(trim($software_price) != "")
-			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Price : <span itemprop="price">'.$software_price.'</span></td></tr>';			
+			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Price : <div itemprop="offers" itemscope itemtype="http://schema.org/Offer"><span itemprop="price">'.$software_price.'</span></div></td></tr>';			
 		if(trim($software_desc) != "")
 			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Description : <span itemprop="description">'.$software_desc.'</span></td></tr>';
 		if(trim($software_landing) != "")
-			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Landing Page : <a itemprop="url href="'.$software_landing.'">'.$software_landing.'</a></td></tr>';
+			$software .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Landing Page : 
+<a itemprop="url" href="'.$software_landing.'">'.$software_landing.'</a></td></tr>';
 		$software .= '</table></div>';
 		return $software;
 	}

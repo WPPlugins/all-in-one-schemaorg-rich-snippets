@@ -3,7 +3,7 @@
 Plugin Name: All In One Schema.org Rich Snippets
 Plugin URI: http://www.brainstormforce.com
 Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.0
+Version: 1.0.1
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
 License: GPL2
