@@ -1,0 +1,17 @@
+@charset "utf-8";
+/* CSS Document For Styling the Rich Snippets Data*/
+table #tbl-rich-snippet {
+	width:100%;
+}
+tr .tbl-bsf-tr{
+	border:1px dotted #ddd;
+}
+td .tbl-bdf-td{
+	padding:5px;
+}
+.tbl-img{
+	width:170px;
+}
+.tbl-addrs-tr{
+	border:0px;
+}
