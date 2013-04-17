@@ -4,7 +4,7 @@ Donate link: http://www.brainstormforce.com
 Tags: Review, Event, Organization, People, Product, Recipe, Software Application, Video, rdfa, rich snippet, schema.org, schema, microdata, microformat, SERP, Google, Yahoo, Bing
 Requires at least: 3.0
 Tested up to: 3.5.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,6 @@ What is a Rich Snippet?
 It is basically a short summary of your page in the search results of Google, Yahoo, Bing and sometimes in the News feed of Facebook in nice format with star ratings, author photo, image, etc.
 
 [See Examples of Rich Snippets Here.](http://www.seomoz.org/blog/schema-examples/ "Rich Snippets Examples")
-
 
 How does a Rich Snippet help?
 
@@ -36,7 +35,6 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 
 Future release would include -
 
-* Breadcrumb
 * Author
 
 == Installation ==
@@ -86,6 +84,11 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+= 1.0.2 =
+* Added: RDFa Breadcrumbs Plugin is now a part of All in One Schema.org Rich Snippets !
+* Added: Star rating and review for recipe
+* Bug fixes for recipe type
+* Bug fix on post update
 
 = 1.0.1 =
 * Minor Bugs Fixes
@@ -94,4 +97,4 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 * Initial Release.
 
 == Upgrade Notice ==
-Please update your plugin, new release contains some minor bugs fixes.
+Please update your plugin, to keep your site updated and secured !

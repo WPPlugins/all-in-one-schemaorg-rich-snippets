@@ -18,7 +18,7 @@ function hidden() {
 }
 //Function to expand the updated snippet block
 function expand_default(selected) {
-	jQuery("#_bsf_post_type").attr("disabled",true);
+	jQuery("#_bsf_post_type").css("display","none");
 	hidden();
 	if(selected == '1')
 	{

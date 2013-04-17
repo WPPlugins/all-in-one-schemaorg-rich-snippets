@@ -27,21 +27,21 @@ function display_rich_snippet($content) {
 	//	echo $post->ID;
 		$review = $content;
 		$review .= '<div><h3>Review Summary :</h3></div>';
-		$review .= "<div xmlns:v='http://rdf.data-vocabulary.org/#' typeof='v:Review'><table style='width:100%;'>";
+		$review .= '<div itemscope itemtype="http://data-vocabulary.org/Review"><table style="width:100%;">';
 		$item = get_post_meta( $post->ID, '_bsf_item_name', true );
 		$rating = get_post_meta( $post->ID, '_bsf_rating', true );
 		$desc = get_post_meta( $post->ID, '_bsf_item_desc', true );
 		$reviewer = get_post_meta( $post->ID, '_bsf_item_reviewer', true);
 		$post_date = get_the_date('Y-m-d');
 		if(trim($reviewer) != "")
-			$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Reviewer : </td><td><span property='v:reviewer'>".$reviewer."</span></td></tr>";
-		$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Review Date : </td><td><span property='v:dtreviewed' content='".$post_date."'>".$post_date."</span></td></tr>";
+			$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Reviewer : </td><td><span itemprop='reviewer'>".$reviewer."</span></td></tr>";
+		$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Review Date : </td><td><time itemprop='dtreviewed' datetime='".$post_date."'>".$post_date."</time></td></tr>";
 		if(trim($item) != "")
-			$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Item Name : </td><td><span property='v:itemreviewed'>".$item."</span></td></tr>";
+			$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Item Name : </td><td><span itemprop='itemreviewed'>".$item."</span></td></tr>";
 		if(trim($rating) != "")
-			$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Author Rating:  </td><td><span property='v:rating'>".$rating."</span></td></tr>";
+			$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Author Rating:  </td><td><span itemprop='rating'>".$rating."</span></td></tr>";
 		if(trim($desc) != "")
-			$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Item Description: </td><td><span property='v:summary'>".$desc."</span></td></tr>";
+			$review .= "<tr style='border:1px solid #ddd;'><td style='padding:5px;'>Item Description: </td><td><span itemprop='summary'>".$desc."</span></td></tr>";
 		$review .= "</table></div>";
 		return $review;
 	} 
@@ -230,8 +230,8 @@ function display_rich_snippet($content) {
 	{
 		global $post;
 		$recipe = $content;
-		$recipe .= '<div><h3>Recipe in Short :</h3></div>';
-		$recipe .= '<div xmlns:v="http://rdf.data-vocabulary.org/#" typeof="v:Recipe"><table id="tbl-rich-snippet">';
+		$recipe .= '<h3>Recipe in Short :</h3>';
+		$recipe .= '<div itemscope itemtype="http://data-vocabulary.org/Recipe">';
 		$recipes_name = get_post_meta( $post->ID, '_bsf_recipes_name', true );
 		$recipes_preptime = get_post_meta( $post->ID, '_bsf_recipes_preptime', true );
 		$recipes_cooktime = get_post_meta( $post->ID, '_bsf_recipes_cooktime', true );
@@ -239,22 +239,26 @@ function display_rich_snippet($content) {
 		$recipes_photo = get_post_meta( $post->ID, '_bsf_recipes_photo', true );
 		$recipes_desc = get_post_meta( $post->ID, '_bsf_recipes_desc', true );
 		$recipes_ingredient = get_post_meta( $post->ID, '_bsf_recipes_ingredient', true );
+		$comments = wp_count_comments();
+		$count = $comments->approved;
+		$agregate = average_rating();
 		if(trim($recipes_photo) != "")
-			$recipe .= '<tr class="tbl-bsf-tr"><td rowspan="8" style="padding:5px; width:180px;"><img width="160" height="160" src="'.$recipes_photo.'" rel="v:photo" /></td></tr>';
+			$recipe .= '<img class="alignleft" itemprop="photo" width="160" height="160" src="'.$recipes_photo.'"/>';
 		if(trim($recipes_name) != "")
-			$recipe .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Recipe : <h1 property="v:name">'.$recipes_name.'</h1></td></tr>';
-		$recipe .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Published on : <span property="v:published" content="'.get_the_date('Y-m-d').'">'.get_the_date('Y-m-d').'</span></td></tr>';
+			$recipe .= '<strong>Recipe Name:</strong> <span itemprop="name">'.$recipes_name.'</span><br/>';
+		$recipe .= '<strong>Published on : </strong><time datetime="'.get_the_date('Y-m-d').'" itemprop="published">'.get_the_date('Y-m-d').'</time><br/>';
 		if(trim($recipes_preptime) != "")
-			$recipe .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Prep. Time : <span property="v:prepTime" content="'.$recipes_preptime.'">'.$recipes_preptime.'</span></td></tr>';
+			$recipe .= '<strong>Prep. Time : </strong><time datetime="PT'.$recipes_preptime.'" itemprop="prepTime">'.$recipes_preptime.'</time><br/>';
 		if(trim($recipes_cooktime) != "")
-			$recipe .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Cook Time : <span property="v:cookTime" content="'.$recipes_cooktime.'">'.$recipes_cooktime.'</span></td></tr>';
+			$recipe .= '<strong>Cook Time : </strong><time datetime="PT'.$recipes_cooktime.'" itemprop="cookTime">'.$recipes_cooktime.'</span><br/> ';
 		if(trim($recipes_totaltime) != "")
-			$recipe .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Total Time : '.$recipes_totaltime.'</td></tr>';
+			$recipe .= '<strong>Total Time :</strong><time datetime="PT'.$recipes_totaltime.'" itemprop="cookTime">'.$recipes_totaltime.'</span><br/><br/>';
 		if(trim($recipes_ingredient) != "")
-			$recipe .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Ingredients Used : '.$recipes_ingredient.'</td></tr>';												
+			$recipe .= '<strong>Ingredients Used : </strong>'.$recipes_ingredient.'<br/>';												
 		if(trim($recipes_desc) != "")
-			$recipe .= '<tr class="tbl-bsf-tr"><td></td><td class="tbl-bsf-td">Summary : <span property="v:summary">'.$recipes_desc.'</span></td></tr>';
-		$recipe .= '</table></div>';
+			$recipe .= '<strong>Summary : </strong><span itemprop="summary">'.$recipes_desc.'</span><br/>';
+		$recipe .= '<strong>Average Rating : </strong><span itemprop="review" itemscope itemtype="http://data-vocabulary.org/Review-aggregate"><span itemprop="rating">'.$agregate.'</span> Based on <span itemprop="count">'.$count.'</span> Reviews</span></div>';
+//		$recipe .= display_rating();
 		return $recipe;
 	}
 	else if($type == '8')
@@ -321,3 +325,45 @@ function display_rich_snippet($content) {
 //Filter the content and return with rich snippet output
 add_filter('the_content','display_rich_snippet');
 require_once('meta-boxes.php');
+
+wp_enqueue_style('rating.css', plugin_dir_url(__FILE__) . 'css/jquery.rating.css');
+wp_enqueue_script('jquery');
+wp_enqueue_script('jquery.rating', plugin_dir_url(__FILE__) . 'js/jquery.rating.min.js', array('jquery'));
+
+function display_rating() {
+        $rating .= '<br/><strong>Your Rating:</strong><div class="star-blocks">';
+        $rating .= '<input type="radio" name="star-review" class="star star-1" value="1"/>';
+		$rating .= '<input type="radio" name="star-review" class="star star-2" value="2"/>';
+		$rating .= '<input type="radio" name="star-review" class="star star-3" value="3"/>';
+		$rating .= '<input type="radio" name="star-review" class="star star-4" value="4"/>';
+		$rating .= '<input type="radio" name="star-review" class="star star-5" value="5"/>';
+        $rating .= '</div>';
+    return $rating;
+}
+function average_rating() {
+	global $wpdb;
+	$post_id = get_the_ID();
+	$ratings = $wpdb->get_results("
+	
+		SELECT $wpdb->commentmeta.meta_value
+		FROM $wpdb->commentmeta
+		INNER JOIN $wpdb->comments on $wpdb->comments.comment_id=$wpdb->commentmeta.comment_id
+		WHERE $wpdb->commentmeta.meta_key='rating' 
+		AND $wpdb->comments.comment_post_id=$post_id 
+		AND $wpdb->comments.comment_approved =1
+	
+		");
+	$counter = 0;
+	$average_rating = 0;    
+	if ($ratings) {
+		foreach ($ratings as $rating) {
+			$average_rating = $average_rating + $rating->meta_value;
+			$counter++;
+		} 
+		//round the average to the nearast 1/2 point
+		return (round(($average_rating/$counter)*2,0)/2);  
+	} else {
+		//no ratings
+		return 'no rating';
+	}
+}

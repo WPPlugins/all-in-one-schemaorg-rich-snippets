@@ -4,11 +4,12 @@ function bsf_metaboxes( array $meta_boxes ) {
 
 	// Start with an underscore to hide fields from custom fields list
 	$prefix = '_bsf_';
-
+	$post_types=get_post_types('','names');
+	
 	$meta_boxes[] = array(
 		'id'         => 'review_metabox',
 		'title'      => __('Configure Rich Snippet','rich-snippets'),
-		'pages'      => array( 'post','page' ), // Post type
+		'pages'      => $post_types, //array( 'post','page' ), // Custom Post types
 		'context'    => 'normal',
 		'priority'   => 'high',
 		'show_names' => true, // Show field names on the left
@@ -398,21 +399,21 @@ function bsf_metaboxes( array $meta_boxes ) {
 			),
 			array(
 				'name' => __('Time Required ','rich-snippets'),
-				'desc' => __('Preperation time','rich-snippets'),
+				'desc' => __('Preperation time  (Format: 1H30M. H - Hours, M - Minutes )','rich-snippets'),
 				'id'   => $prefix . 'recipes_preptime',
 				'class' => 'recipes',
 				'type' => 'text_small',
 			),
 			array(
 				'name' => __('','rich-snippets'),
-				'desc' => __('Cook Time.','rich-snippets'),
+				'desc' => __('Cook Time. (Format: 1H30M. H - Hours, M - Minutes )','rich-snippets'),
 				'id'   => $prefix . 'recipes_cooktime',
 				'class' => 'recipes',
 				'type' => 'text_small',
 			),
 			array(
 				'name' => __('','rich-snippets'),
-				'desc' => __('Total Time','rich-snippets'),
+				'desc' => __('Total Time  (Format: 1H30M. H - Hours, M - Minutes )','rich-snippets'),
 				'id'   => $prefix . 'recipes_totaltime',
 				'class' => 'recipes',
 				'type' => 'text_small',
