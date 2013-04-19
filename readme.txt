@@ -4,7 +4,7 @@ Donate link: http://www.brainstormforce.com
 Tags: Review, Event, Organization, People, Product, Recipe, Software Application, Video, rdfa, rich snippet, schema.org, schema, microdata, microformat, SERP, Google, Yahoo, Bing
 Requires at least: 3.0
 Tested up to: 3.5.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +34,7 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 
 
 Future release would include -
-
+* Breadcrumbs
 * Author
 
 == Installation ==
@@ -84,6 +84,12 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+= 1.0.3 =
+* Clean up the code
+* Bug fix on plugin activation
+* Bug fix - error on editing theme and plugin files.
+* Removed : Breadcrumbs
+
 = 1.0.2 =
 * Added: RDFa Breadcrumbs Plugin is now a part of All in One Schema.org Rich Snippets !
 * Added: Star rating and review for recipe
@@ -97,4 +103,4 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 * Initial Release.
 
 == Upgrade Notice ==
-Please update your plugin, to keep your site updated and secured !
+Note: This is a security release. Please update your plugin immediately to keep your WordPress secure.

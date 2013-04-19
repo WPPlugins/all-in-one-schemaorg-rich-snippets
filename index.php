@@ -3,7 +3,7 @@
 Plugin Name: All In One Schema.org Rich Snippets
 Plugin URI: http://www.brainstormforce.com
 Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.0.2
+Version: 1.0.3
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
 License: GPL2
@@ -27,22 +27,23 @@ License: GPL2
 */
 ?>
 <?php
+
 if ( !class_exists( "RichSnippets" ) )
 {
 	class RichSnippets
 	{
 		function __construct() // Constructor
-		{
-			register_activation_hook( __FILE__, array($this, 'run_on_activate') );
+		{	
+//			register_activation_hook(__FILE__, array($this, 'run_on_activate'));
 
+//			add_action( 'admin_notices', array($this, 'display_message') );
+								
 			add_action( 'admin_head', array( $this, 'star_icons') );
 			// Add Admin Menu
 			add_action('admin_menu', array( $this, 'register_custom_menu_page') );
 			
 			add_action( 'admin_init', array( $this, 'set_styles' ));
-			
-			add_action( 'admin_init', array( $this, 'rdfa_breadcrumb_settings' ));
-			
+
 			add_action( 'wp_head', array($this, 'frontend_style') );
 			
 			add_filter('plugins_loaded', array( $this, 'rich_snippet_translation'));
@@ -50,7 +51,7 @@ if ( !class_exists( "RichSnippets" ) )
 			add_action( 'admin_enqueue_scripts', array( $this, 'post_enqueue') );
 			
 			add_action( 'admin_enqueue_scripts', array( $this, 'post_new_enqueue') );
-
+	
 			$plugin = plugin_basename(__FILE__); 
 			add_filter("plugin_action_links_$plugin", array( $this,'bsf_settings_link') );		
 			
@@ -75,7 +76,7 @@ if ( !class_exists( "RichSnippets" ) )
 			// You can also output the comment meta values directly in comments template  
 			
 			add_filter( 'comment_text', array( $this,'modify_comment'));
-
+			
 		}		
 		function frontend_style() {
 			wp_register_style( 'bsf_style', plugins_url('/css/style.css', __FILE__) );
@@ -94,31 +95,21 @@ if ( !class_exists( "RichSnippets" ) )
 		  array_unshift($links, $settings_link); 
 		  return $links; 
 		}
-		function run_on_activate()
+/*		function run_on_activate()
 		{
-			wp_enqueue_style('wp-pointer');
-			wp_enqueue_script('wp-pointer');
-			add_action('admin_print_footer_scripts',  array( $this,'custom_print_footer_scripts') );
+			add_action( 'admin_notices', array($this, 'display_message') );
+//			add_action('admin_head',  array($this,'custom_print_footer_scripts') );
 		}
-		function custom_print_footer_scripts(){
-			$pointer_content = '<h3>Rich Snippets Installed !</h3>';
-			$pointer_content .= '<p>Check out this panel to know more about "All in One Schema.org Rich Snippets".</p>';
-		?>
-		   <script type="text/javascript">
-		   //<![CDATA[
-		   jQuery(document).ready( function(jQuery) {
-			jQuery('#all-in-one-rich-snippets').pointer({
-				content: '<?php echo $pointer_content; ?>',
-				position: 'top',
-				close: function() {
-					// This function is fired when you click the close button
-				}
-			  }).pointer('open');
-		   });
-		   //]]>
-		   </script>
-		<?php
-		}
+		function display_message(){
+			$screen = get_current_screen();
+			if($screen->id == "plugins")
+			{
+				$plugin = site_url().'/wp-admin/admin.php?page=rich_snippet_dashboard';
+				echo '<div class="updated">
+						<p>'.__( "<strong>All in One Schema.org Rich Snippets </strong> is installed ! New features are added. <strong><a href='".$plugin."'>Click Here</a> </strong>to configure.", "rich-snippets" ).' </p>
+					 </div>';			
+			}
+		}*/
 
 		//print the star rating style on post edit page
 		function post_enqueue($hook) {
@@ -139,13 +130,11 @@ if ( !class_exists( "RichSnippets" ) )
 			wp_enqueue_script( 'bsf_toggle' );		
 			wp_enqueue_style( 'star_style' );
 		}
-
 		//Initialize the metabox class
 		function wp_initialize_bsf_meta_boxes() {
 			if ( ! class_exists( 'bsf_Meta_Box' ) )
 				require_once(plugin_dir_path( __FILE__ ) . 'init.php');
 		}
-
 		function set_styles() {
 			wp_register_style( 'star_style', plugins_url('/css/jquery.rating.css', __FILE__) );
 			wp_register_style( 'meta_style', plugins_url('admin/css/style.css', __FILE__) );
@@ -153,8 +142,6 @@ if ( !class_exists( "RichSnippets" ) )
 			wp_register_script( 'bsf_jquery_star', plugins_url('/js/jquery.rating.min.js', __FILE__) ); 
 			wp_register_script( 'bsf_toggle', plugins_url('/js/toggle.js', __FILE__) ); 
 		}
-
-
 		// Define icon styles for the custom post type
 		function star_icons() {
 		?>
@@ -195,15 +182,7 @@ if ( !class_exists( "RichSnippets" ) )
 					( $req ? '<span class="required">*</span>' : '' ).
 					'<input id="email" name="email" type="text" value="'. esc_attr( $commenter['comment_author_email'] ) . 
 					'" size="30"  tabindex="2"' . $aria_req . ' /></p>';
-							
-				$fields[ 'url' ] = '<p class="comment-form-url">'.
-					'<label for="url">' . __( 'Website' ) . '</label>'.
-					'<input id="url" name="url" type="text" value="'. esc_attr( $commenter['comment_author_url'] ) . 
-					'" size="30"  tabindex="3" /></p>';
-		
-				$fields[ 'phone' ] = '<p class="comment-form-phone">'.
-					'<label for="phone">' . __( 'Phone' ) . '</label>'.
-					'<input id="phone" name="phone" type="text" size="30"  tabindex="4" /></p>';
+						
 		
 			return $fields;
 		}
@@ -287,26 +266,9 @@ if ( !class_exists( "RichSnippets" ) )
 				return $text;		
 			}	 
 		}		
-		function rdfa_breadcrumb_settings() {
-			//Settings page for RDFa Breadcrumb
-		
-			$opt = array(
-				'prefix' 		=> '<p>',
-				'suffix' 		=> '</p>',
-				'title' 		=> __( ' ', 'rich-snippets' ),
-				'home_title' 		=> __( 'Home', 'rich-snippets' ),
-				'separator'		=> '&raquo',
-				'front_page' 		=> false,
-				'show_blog' 		=> false,
-				'singular_post_taxonomy'=> 'category',
-				'echo' 			=> true
-			);	
-			add_option("rdfa_options",$opt);
-		}		
 	}
 }
 	require_once('functions.php');
-	require_once('rdfa-breadcrumbs.php');
 	add_filter( 'bsf_meta_boxes', 'bsf_metaboxes' );
 // Instantiating the Class
 if (class_exists("RichSnippets")) {

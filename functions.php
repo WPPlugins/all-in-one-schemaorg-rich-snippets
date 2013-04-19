@@ -239,7 +239,7 @@ function display_rich_snippet($content) {
 		$recipes_photo = get_post_meta( $post->ID, '_bsf_recipes_photo', true );
 		$recipes_desc = get_post_meta( $post->ID, '_bsf_recipes_desc', true );
 		$recipes_ingredient = get_post_meta( $post->ID, '_bsf_recipes_ingredient', true );
-		$comments = wp_count_comments();
+		$comments = wp_count_comments($post->ID);
 		$count = $comments->approved;
 		$agregate = average_rating();
 		if(trim($recipes_photo) != "")
@@ -326,9 +326,12 @@ function display_rich_snippet($content) {
 add_filter('the_content','display_rich_snippet');
 require_once('meta-boxes.php');
 
-wp_enqueue_style('rating.css', plugin_dir_url(__FILE__) . 'css/jquery.rating.css');
-wp_enqueue_script('jquery');
-wp_enqueue_script('jquery.rating', plugin_dir_url(__FILE__) . 'js/jquery.rating.min.js', array('jquery'));
+function enque() {
+	wp_enqueue_style('rating.css', plugin_dir_url(__FILE__) . 'css/jquery.rating.css');
+	wp_enqueue_script('jquery');
+	wp_enqueue_script('jquery.rating', plugin_dir_url(__FILE__) . 'js/jquery.rating.min.js', array('jquery'));
+}
+add_action('init', 'enque');
 
 function display_rating() {
         $rating .= '<br/><strong>Your Rating:</strong><div class="star-blocks">';
