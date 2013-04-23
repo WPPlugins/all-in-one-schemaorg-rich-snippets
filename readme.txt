@@ -4,7 +4,7 @@ Donate link: http://www.brainstormforce.com
 Tags: Review, Event, Organization, People, Product, Recipe, Software Application, Video, rdfa, rich snippet, schema.org, schema, microdata, microformat, SERP, Google, Yahoo, Bing
 Requires at least: 3.0
 Tested up to: 3.5.1
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,13 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+
+= 1.0.4 =
+* Bug Fix - Rating on Comments
+* Bug Fix - On deleting any deactivated plugin
+* Bug Fix - Error message comming on commenting
+* Bug Fix - On post save draft
+
 = 1.0.3 =
 * Clean up the code
 * Bug fix on plugin activation
@@ -103,4 +110,4 @@ Review, Event, Organization, People, Product, Recipe, Software Application, Vide
 * Initial Release.
 
 == Upgrade Notice ==
-Note: This is a security release. Please update your plugin immediately to keep your WordPress secure.
+Note: Major bug fixes are included. Please update your plugin immediately to keep your WordPress secure.

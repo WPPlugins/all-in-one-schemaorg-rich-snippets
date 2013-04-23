@@ -3,7 +3,7 @@
 Plugin Name: All In One Schema.org Rich Snippets
 Plugin URI: http://www.brainstormforce.com
 Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.0.3
+Version: 1.0.4
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
 License: GPL2
@@ -65,11 +65,8 @@ if ( !class_exists( "RichSnippets" ) )
 			// Save the comment meta data along with comment
 			
 			add_action( 'comment_post', array( $this,'save_comment_meta_data' ));
-			// Add the filter to check if the comment meta data has been filled or not
 			
-			add_filter( 'preprocess_comment', array( $this,'verify_comment_meta_data' ));
-			//Add an edit option in comment edit screen  
-			
+			//Add an edit option in comment edit screen  		
 			add_action( 'edit_comment', array( $this,'extend_comment_edit_metafields' ));
 			
 			// Add the comment meta (saved earlier) to the comment text 
@@ -205,11 +202,7 @@ if ( !class_exists( "RichSnippets" ) )
 				echo '<p class="comment-form-rating">';
 			}
 		}		
-		function save_comment_meta_data( $comment_id ) {
-			if ( ( isset( $_POST['phone'] ) ) && ( $_POST['phone'] != '') )
-			$phone = wp_filter_nohtml_kses($_POST['phone']);
-			add_comment_meta( $comment_id, 'phone', $phone );
-		
+		function save_comment_meta_data( $comment_id ) {	
 			if ( ( isset( $_POST['title'] ) ) && ( $_POST['title'] != '') )
 			$title = wp_filter_nohtml_kses($_POST['title']);
 			add_comment_meta( $comment_id, 'title', $title );
@@ -218,21 +211,9 @@ if ( !class_exists( "RichSnippets" ) )
 			$rating = wp_filter_nohtml_kses($_POST['rating']);
 			add_comment_meta( $comment_id, 'rating', $rating );
 		}
-		function verify_comment_meta_data( $commentdata ) {
-			if ( ! isset( $_POST['rating'] ) )
-			wp_die( __( 'Error: You did not add your rating. Hit the BACK button of your Web browser and resubmit your comment with rating.' ) );
-			return $commentdata;
-		}
 		function extend_comment_edit_metafields( $comment_id ) {
 			if( ! isset( $_POST['extend_comment_update'] ) || ! wp_verify_nonce( $_POST['extend_comment_update'], 'extend_comment_update' ) ) return;
-		
-			if ( ( isset( $_POST['phone'] ) ) && ( $_POST['phone'] != '') ) : 
-			$phone = wp_filter_nohtml_kses($_POST['phone']);
-			update_comment_meta( $comment_id, 'phone', $phone );
-			else :
-			delete_comment_meta( $comment_id, 'phone');
-			endif;
-				
+						
 			if ( ( isset( $_POST['title'] ) ) && ( $_POST['title'] != '') ):
 			$title = wp_filter_nohtml_kses($_POST['title']);
 			update_comment_meta( $comment_id, 'title', $title );

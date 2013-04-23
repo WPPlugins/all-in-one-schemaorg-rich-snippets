@@ -327,11 +327,11 @@ add_filter('the_content','display_rich_snippet');
 require_once('meta-boxes.php');
 
 function enque() {
-	wp_enqueue_style('rating.css', plugin_dir_url(__FILE__) . 'css/jquery.rating.css');
+	wp_enqueue_style('rating_style', plugin_dir_url(__FILE__) . 'css/jquery.rating.css');
 	wp_enqueue_script('jquery');
-	wp_enqueue_script('jquery.rating', plugin_dir_url(__FILE__) . 'js/jquery.rating.min.js', array('jquery'));
+	wp_enqueue_script('jquery_rating', plugin_dir_url(__FILE__) . 'js/jquery.rating.min.js', array('jquery'));
 }
-add_action('init', 'enque');
+add_action('wp_enqueue_scripts', 'enque');
 
 function display_rating() {
         $rating .= '<br/><strong>Your Rating:</strong><div class="star-blocks">';
