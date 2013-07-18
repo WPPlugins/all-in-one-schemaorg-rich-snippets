@@ -2,78 +2,53 @@
 /*
 Plugin Name: All In One Schema.org Rich Snippets
 Plugin URI: http://www.brainstormforce.com
-Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.0.4
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
+Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
+Version: 1.1.0
+Text Domain: rich-snippets
 License: GPL2
 */
 ?>
 <?php
 /*  Copyright 2013 All in One Rich Snippets (email : nitiny@brainstormforce.com)
-
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License, version 2, as 
     published by the Free Software Foundation.
-
     This program is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
     GNU General Public License for more details.
-
     You should have received a copy of the GNU General Public License
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 ?>
 <?php
-
 if ( !class_exists( "RichSnippets" ) )
 {
 	class RichSnippets
 	{
 		function __construct() // Constructor
 		{	
-//			register_activation_hook(__FILE__, array($this, 'run_on_activate'));
-
+			register_activation_hook(__FILE__, array($this, 'register_bsf_settings'));
 //			add_action( 'admin_notices', array($this, 'display_message') );
-								
 			add_action( 'admin_head', array( $this, 'star_icons') );
 			// Add Admin Menu
 			add_action('admin_menu', array( $this, 'register_custom_menu_page') );
-			
 			add_action( 'admin_init', array( $this, 'set_styles' ));
-
+			
+			add_action( 'admin_init', array( $this, 'bsf_color_scripts' ));
+//			add_action( 'init', array( $this, 'register_bsf_settings' ));
 			add_action( 'wp_head', array($this, 'frontend_style') );
-			
 			add_filter('plugins_loaded', array( $this, 'rich_snippet_translation'));
-			
 			add_action( 'admin_enqueue_scripts', array( $this, 'post_enqueue') );
-			
 			add_action( 'admin_enqueue_scripts', array( $this, 'post_new_enqueue') );
-	
 			$plugin = plugin_basename(__FILE__); 
 			add_filter("plugin_action_links_$plugin", array( $this,'bsf_settings_link') );		
+			add_action( 'wp_ajax_bsf_submit_request', array( $this, 'submit_request') );
 			
-			// Extended Comments
-			add_filter('comment_form_default_fields',array( $this,'custom_fields'));			
-			// Add fields after default fields above the comment box, always visible
-			
-			add_action( 'comment_form_logged_in_after', array( $this,'additional_fields' ));
-			add_action( 'comment_form_after_fields', array( $this,'additional_fields' ));
-			
-			// Save the comment meta data along with comment
-			
-			add_action( 'comment_post', array( $this,'save_comment_meta_data' ));
-			
-			//Add an edit option in comment edit screen  		
-			add_action( 'edit_comment', array( $this,'extend_comment_edit_metafields' ));
-			
-			// Add the comment meta (saved earlier) to the comment text 
-			// You can also output the comment meta values directly in comments template  
-			
-			add_filter( 'comment_text', array( $this,'modify_comment'));
-			
+			add_action( 'wp_ajax_bsf_submit_color', array( $this, 'submit_color') );
 		}		
 		function frontend_style() {
 			wp_register_style( 'bsf_style', plugins_url('/css/style.css', __FILE__) );
@@ -92,22 +67,6 @@ if ( !class_exists( "RichSnippets" ) )
 		  array_unshift($links, $settings_link); 
 		  return $links; 
 		}
-/*		function run_on_activate()
-		{
-			add_action( 'admin_notices', array($this, 'display_message') );
-//			add_action('admin_head',  array($this,'custom_print_footer_scripts') );
-		}
-		function display_message(){
-			$screen = get_current_screen();
-			if($screen->id == "plugins")
-			{
-				$plugin = site_url().'/wp-admin/admin.php?page=rich_snippet_dashboard';
-				echo '<div class="updated">
-						<p>'.__( "<strong>All in One Schema.org Rich Snippets </strong> is installed ! New features are added. <strong><a href='".$plugin."'>Click Here</a> </strong>to configure.", "rich-snippets" ).' </p>
-					 </div>';			
-			}
-		}*/
-
 		//print the star rating style on post edit page
 		function post_enqueue($hook) {
 			if( 'post.php' != $hook )
@@ -135,6 +94,8 @@ if ( !class_exists( "RichSnippets" ) )
 		function set_styles() {
 			wp_register_style( 'star_style', plugins_url('/css/jquery.rating.css', __FILE__) );
 			wp_register_style( 'meta_style', plugins_url('admin/css/style.css', __FILE__) );
+			
+			wp_register_style( 'admin_style', plugins_url('admin/css/admin.css', __FILE__) );
 			wp_register_script( 'bsf_jquery_ui', plugins_url('/js/jquery-ui.js', __FILE__) ); 
 			wp_register_script( 'bsf_jquery_star', plugins_url('/js/jquery.rating.min.js', __FILE__) ); 
 			wp_register_script( 'bsf_toggle', plugins_url('/js/toggle.js', __FILE__) ); 
@@ -155,98 +116,140 @@ if ( !class_exists( "RichSnippets" ) )
 			#star-icons-32.icon32 {background: url(<?php echo plugins_url('/images/gray-32.png',__FILE__); ?>) no-repeat;}
 		</style>		
 		<?php }
-
 		/* Translation */
 		function rich_snippet_translation()
 		{
 			// Load Translation File
 			load_plugin_textdomain('rich-snippets', false, basename( dirname( __FILE__ ) ) . '/lang/' );
 		}
-		function custom_fields($fields) {
-		
-				$commenter = wp_get_current_commenter();
-				$req = get_option( 'require_name_email' );
-				$aria_req = ( $req ? " aria-required='true'" : '' );
-		
-				$fields[ 'author' ] = '<p class="comment-form-author">'.
-					'<label for="author">' . __( 'Name' ) . '</label>'.
-					( $req ? '<span class="required">*</span>' : '' ).
-					'<input id="author" name="author" type="text" value="'. esc_attr( $commenter['comment_author'] ) . 
-					'" size="30" tabindex="1"' . $aria_req . ' /></p>';
-				
-				$fields[ 'email' ] = '<p class="comment-form-email">'.
-					'<label for="email">' . __( 'Email' ) . '</label>'.
-					( $req ? '<span class="required">*</span>' : '' ).
-					'<input id="email" name="email" type="text" value="'. esc_attr( $commenter['comment_author_email'] ) . 
-					'" size="30"  tabindex="2"' . $aria_req . ' /></p>';
-						
-		
-			return $fields;
+		function register_bsf_settings() {
+			require_once('settings.php');
+			add_review_option();
+			add_event_option();
+			add_person_option();
+			add_product_option();
+			add_recipe_option();
+			add_software_option();
+			add_video_option();
+			add_color_option();
 		}
-		function additional_fields () {
-			global $post;
-			$id = $post->ID;
-			$type = get_post_meta($id, '_bsf_post_type', true);
-			if($type == '7')
-			{
-				echo '<label for="rating">'. __('Your Rating :') . '<span class="required">*</span></label><br/><span class="commentratingbox">';
-				
-				for( $i=1; $i <= 5; $i++ )
-				echo '<span class="commentrating star-blocks"><input type="radio" name="rating" id="rating" class="star" value="'. $i .'"/></span>';
+		function submit_request()
+		{
+			$to = "Brainstorm Force <contact@brainstormforce.com>";
+			$from = $_POST['email'];
+			$site = $_POST['site_url'];
+			$sub = $_POST['subject'];
+			$message = $_POST['message'];
+			$name = $_POST['name'];
 			
-				echo'</span><br/></p>';
-				echo '<br/><p class="comment-form-title">'.
-				'<label for="title">' . __( 'Comment Title' ) . '</label>'.
-				'<input id="title" name="title" type="text" size="30"  tabindex="5" /></p>';
+			if($sub == "question")
+				$subject = "[AIOSRS] New question received from ".$name;
+			else if($sub == "bug")
+				$subject = "[AIOSRS] New bug found by ".$name;
+			else if($sub == "help")
+				$subject = "[AIOSRS] New help request received from ".$name;
+			else if($sub == "professional")
+				$subject = "[AIOSRS] New service quote request received from ".$name;
+			else if($sub == "contribute")
+				$subject = "[AIOSRS] New development contribution request by ".$name;
+			else if($sub == "other")
+				$subject = "[AIOSRS] New contact request received from ".$name;
 			
-				echo '<p class="comment-form-rating">';
-			}
-		}		
-		function save_comment_meta_data( $comment_id ) {	
-			if ( ( isset( $_POST['title'] ) ) && ( $_POST['title'] != '') )
-			$title = wp_filter_nohtml_kses($_POST['title']);
-			add_comment_meta( $comment_id, 'title', $title );
+			$html = '
+			<html>
+				<head>
+				  <title>All in One Schema.org Rich Snippets</title>
+				</head>
+				<body>
+					<table width="100%" cellpadding="10" cellspacing="10">
+						<tr>
+							<th colspan="2"> All in One Schema.org Rich Snippets Support</th>
+						</tr>
+						<tr>
+							<td width="22%"> Name : </td>
+							<td width="78%"> <strong>'.$name.' </strong></td>
+						</tr>
+						<tr>
+							<td> Email : </td>
+							<td> <strong>'.$from.' </strong></td>
+						</tr>
+						<tr>
+							<td> Website : </td>
+							<td> <strong>'.$site.' </strong></td>
+						</tr>
+						<tr>
+							<td colspan="2"> Message : </td>
+                        </tr>
+                        <tr>
+							<td colspan="2"> '.$message.' </td>
+						</tr>
+					</table>
+				</body>
+			</html>
+			';
+			$headers  = 'MIME-Version: 1.0' . "\r\n";
+			$headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
+			$headers .= 'From:'.$name.'<'.$from.'>' . "\r\n";
+			$headers .= 'Cc: Sujay Pawar <sujay@brainstormforce.com>' . "\r\n";
+			$headers .= 'Bcc: Nitin Yawalkar <nitiny@brainstormforce.com>' . "\r\n";
+			echo mail($to,$subject,$html,$headers) ? "Thank you!" : "Something went wrong !";
 		
-			if ( ( isset( $_POST['rating'] ) ) && ( $_POST['rating'] != '') )
-			$rating = wp_filter_nohtml_kses($_POST['rating']);
-			add_comment_meta( $comment_id, 'rating', $rating );
+			die();
 		}
-		function extend_comment_edit_metafields( $comment_id ) {
-			if( ! isset( $_POST['extend_comment_update'] ) || ! wp_verify_nonce( $_POST['extend_comment_update'], 'extend_comment_update' ) ) return;
-						
-			if ( ( isset( $_POST['title'] ) ) && ( $_POST['title'] != '') ):
-			$title = wp_filter_nohtml_kses($_POST['title']);
-			update_comment_meta( $comment_id, 'title', $title );
-			else :
-			delete_comment_meta( $comment_id, 'title');
-			endif;
 		
-			if ( ( isset( $_POST['rating'] ) ) && ( $_POST['rating'] != '') ):
-			$rating = wp_filter_nohtml_kses($_POST['rating']);
-			update_comment_meta( $comment_id, 'rating', $rating );
-			else :
-			delete_comment_meta( $comment_id, 'rating');
-			endif;
+		function submit_color()
+		{
+			$snippet_box_bg = $_POST['snippet_box_bg'];
+			$snippet_title_bg = $_POST['snippet_title_bg'];
+			$border_color = $_POST['snippet_border'];
+			$title_color = $_POST['snippet_title_color'];
+			$box_color = $_POST['snippet_box_color'];			
+			$color_opt = array(
+				'snippet_box_bg'	   =>	$snippet_box_bg,
+				'snippet_title_bg'	 =>	$snippet_title_bg,
+				'snippet_border'	   =>	$border_color,
+				'snippet_title_color'  =>	$title_color,
+				'snippet_box_color'	=>	$box_color,
+			);
+			echo update_option('bsf_custom',$color_opt) ? 'Settings saved !' : 'Error occured. Satings were not saved !' ;
 			
+			die();
 		}
-		function modify_comment( $text ){
 		
-			$plugin_url_path = WP_PLUGIN_URL;
+		function bsf_color_scripts() 
+		{
 		
-			if( $commenttitle = get_comment_meta( get_comment_ID(), 'title', true ) ) {
-				$commenttitle = '<strong>' . esc_attr( $commenttitle ) . '</strong><br/>';
-				$text = $commenttitle . $text;
-			} 
+			global $wp_version;
 		
-			if( $commentrating = get_comment_meta( get_comment_ID(), 'rating', true ) ) {
-				$commentrating = '<p class="comment-rating">	<img src="'. $plugin_url_path .
-				'/all-in-one-schemaorg-rich-snippets/images/'. $commentrating . 'star.gif"/><br/>Rating: <strong>'. $commentrating .' / 5</strong></p>';
-				$text = $text . $commentrating;
-				return $text;		
+			$bsf_script_array = array( 'jquery', 'jquery-ui-core', 'jquery-ui-datepicker', 'media-upload', 'thickbox' );
+	
+			// styles required for cmb
+	
+			$bsf_style_array = array( 'thickbox' );
+	
+			// if we're 3.5 or later, user wp-color-picker
+	
+			if ( 3.5 <= $wp_version ) {
+	
+				$bsf_script_array[] = 'wp-color-picker';
+	
+				$bsf_style_array[] = 'wp-color-picker';
+	
 			} else {
-				return $text;		
-			}	 
-		}		
+	
+				// otherwise use the older 'farbtastic'
+	
+				$bsf_script_array[] = 'farbtastic';
+	
+				$bsf_style_array[] = 'farbtastic';
+	
+			}
+	
+			wp_register_script( 'bsf-scripts', BSF_META_BOX_URL . 'js/cmb.js', $bsf_script_array, '0.9.1' );
+	
+			wp_enqueue_script( 'bsf-scripts' );
+		}
+		
 	}
 }
 	require_once('functions.php');
