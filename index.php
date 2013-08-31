@@ -5,7 +5,7 @@ Plugin URI: http://www.brainstormforce.com
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
 Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.1.0
+Version: 1.1.1
 Text Domain: rich-snippets
 License: GPL2
 */
@@ -60,6 +60,7 @@ if ( !class_exists( "RichSnippets" ) )
 			$page = add_menu_page('All in One Rich Snippets Dashboard', 'Rich Snippets', 'administrator', 'rich_snippet_dashboard', 'rich_snippet_dashboard', 'div');
 			//Call the function to print the stylesheets and javascripts in only this plugins admin area
 			add_action( 'admin_print_styles-' . $page, 'bsf_admin_styles' ); 
+			add_action('admin_print_scripts-' . $page, array( $this, 'iris_enqueue_scripts' ) );
 		}
 		// Add settings link on plugin page
 		function bsf_settings_link($links) { 
@@ -76,6 +77,12 @@ if ( !class_exists( "RichSnippets" ) )
 			wp_enqueue_script( 'bsf_jquery_star' );
 			wp_enqueue_script( 'bsf_toggle' );		
 			wp_enqueue_style( 'star_style' );
+			wp_register_script( 'bsf-scripts', BSF_META_BOX_URL . 'js/cmb.js','', '0.9.1' );
+			wp_enqueue_script( 'bsf-scripts' );
+			wp_register_script( 'bsf-scripts-media', BSF_META_BOX_URL . 'js/media.js', '', '1.0' );
+			wp_enqueue_script( 'bsf-scripts-media' );
+			wp_enqueue_script('jquery-ui-datepicker');
+			wp_enqueue_style('jquery-style', 'http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/themes/smoothness/jquery-ui.css');
 		}
 		function post_new_enqueue($hook) {
 			if('post-new.php' != $hook )
@@ -85,6 +92,12 @@ if ( !class_exists( "RichSnippets" ) )
 			wp_enqueue_script( 'bsf_jquery_star' );
 			wp_enqueue_script( 'bsf_toggle' );		
 			wp_enqueue_style( 'star_style' );
+			wp_register_script( 'bsf-scripts', BSF_META_BOX_URL . 'js/cmb.js', '', '0.9.1' );
+			wp_enqueue_script( 'bsf-scripts' );
+			wp_register_script( 'bsf-scripts-media', BSF_META_BOX_URL . 'js/media.js', '', '1.0' );
+			wp_enqueue_script( 'bsf-scripts-media' );
+			wp_enqueue_script('jquery-ui-datepicker');
+			wp_enqueue_style('jquery-style', 'http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/themes/smoothness/jquery-ui.css');
 		}
 		//Initialize the metabox class
 		function wp_initialize_bsf_meta_boxes() {
@@ -131,6 +144,7 @@ if ( !class_exists( "RichSnippets" ) )
 			add_recipe_option();
 			add_software_option();
 			add_video_option();
+			add_article_option();
 			add_color_option();
 		}
 		function submit_request()
@@ -190,8 +204,7 @@ if ( !class_exists( "RichSnippets" ) )
 			$headers  = 'MIME-Version: 1.0' . "\r\n";
 			$headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
 			$headers .= 'From:'.$name.'<'.$from.'>' . "\r\n";
-			$headers .= 'Cc: Sujay Pawar <sujay@brainstormforce.com>' . "\r\n";
-			$headers .= 'Bcc: Nitin Yawalkar <nitiny@brainstormforce.com>' . "\r\n";
+			$headers .= 'Cc: Sujay Pawar <sujay@brainstormforce.com>, Nitin Yawalkar <nitiny@brainstormforce.com>, Viraj Soni <virajs@jawsomeness.com>' . "\r\n";
 			echo mail($to,$subject,$html,$headers) ? "Thank you!" : "Something went wrong !";
 		
 			die();
@@ -216,6 +229,14 @@ if ( !class_exists( "RichSnippets" ) )
 			die();
 		}
 		
+		function iris_enqueue_scripts() 
+		{
+				wp_enqueue_script( 'wp-color-picker' );
+				// load the minified version of custom script
+				wp_enqueue_script( 'cp_custom', plugins_url( 'js/cp-script.min.js', __FILE__ ), array( 'jquery', 'wp-color-picker' ), '1.1', true );
+				wp_enqueue_style( 'wp-color-picker' );
+		}
+
 		function bsf_color_scripts() 
 		{
 		
@@ -245,9 +266,6 @@ if ( !class_exists( "RichSnippets" ) )
 	
 			}
 	
-			wp_register_script( 'bsf-scripts', BSF_META_BOX_URL . 'js/cmb.js', $bsf_script_array, '0.9.1' );
-	
-			wp_enqueue_script( 'bsf-scripts' );
 		}
 		
 	}
