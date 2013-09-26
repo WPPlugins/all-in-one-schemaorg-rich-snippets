@@ -24,7 +24,7 @@ add_action( 'wp_head', 'add_ajax_library' );
  */
 function bsf_initialize_bsf_meta_boxes() {
 	if ( ! class_exists( 'bsf_Meta_Box' ) )
-		require_once 'init.php';
+		require_once plugin_dir_path( __FILE__ ).'init.php';
 }
 //Function to display the rich snippet output below the content
 function display_rich_snippet($content) {
@@ -678,7 +678,7 @@ function display_rich_snippet($content) {
 }
 //Filter the content and return with rich snippet output
 add_filter('the_content','display_rich_snippet');
-require_once('meta-boxes.php');
+require_once(plugin_dir_path( __FILE__ ).'meta-boxes.php');
 function enque() {
 	wp_enqueue_style('rating_style', plugin_dir_url(__FILE__) . 'css/jquery.rating.css');
 	wp_enqueue_script('jquery');
