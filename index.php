@@ -5,7 +5,7 @@ Plugin URI: http://www.brainstormforce.com
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
 Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.1.4
+Version: 1.1.5
 Text Domain: rich-snippets
 License: GPL2
 */
@@ -209,7 +209,6 @@ if ( !class_exists( "RichSnippets" ) )
 		
 			die();
 		}
-		
 		function submit_color()
 		{
 			$snippet_box_bg = $_POST['snippet_box_bg'];
@@ -228,7 +227,6 @@ if ( !class_exists( "RichSnippets" ) )
 			
 			die();
 		}
-		
 		function iris_enqueue_scripts() 
 		{
 				wp_enqueue_script( 'wp-color-picker' );
@@ -236,38 +234,28 @@ if ( !class_exists( "RichSnippets" ) )
 				wp_enqueue_script( 'cp_custom', plugins_url( 'js/cp-script.min.js', __FILE__ ), array( 'jquery', 'wp-color-picker' ), '1.1', true );
 				wp_enqueue_style( 'wp-color-picker' );
 		}
-
 		function bsf_color_scripts() 
 		{
-		
 			global $wp_version;
-		
 			$bsf_script_array = array( 'jquery', 'jquery-ui-core', 'jquery-ui-datepicker', 'media-upload', 'thickbox' );
 	
 			// styles required for cmb
-	
 			$bsf_style_array = array( 'thickbox' );
 	
 			// if we're 3.5 or later, user wp-color-picker
-	
 			if ( 3.5 <= $wp_version ) {
 	
 				$bsf_script_array[] = 'wp-color-picker';
-	
 				$bsf_style_array[] = 'wp-color-picker';
 	
 			} else {
 	
 				// otherwise use the older 'farbtastic'
-	
 				$bsf_script_array[] = 'farbtastic';
-	
 				$bsf_style_array[] = 'farbtastic';
 	
 			}
-	
 		}
-		
 	}
 }
 	require_once(plugin_dir_path( __FILE__ ).'functions.php');
