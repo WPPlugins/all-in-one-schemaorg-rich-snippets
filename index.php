@@ -5,7 +5,7 @@ Plugin URI: http://www.brainstormforce.com
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
 Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.1.7
+Version: 1.1.8
 Text Domain: rich-snippets
 License: GPL2
 */
@@ -40,7 +40,7 @@ if ( !class_exists( "RichSnippets" ) )
 			
 			add_action( 'admin_init', array( $this, 'bsf_color_scripts' ));
 //			add_action( 'init', array( $this, 'register_bsf_settings' ));
-			add_action( 'wp_head', array($this, 'frontend_style') );
+			
 			add_filter('plugins_loaded', array( $this, 'rich_snippet_translation'));
 			add_action( 'admin_enqueue_scripts', array( $this, 'post_enqueue') );
 			add_action( 'admin_enqueue_scripts', array( $this, 'post_new_enqueue') );
@@ -68,11 +68,7 @@ if ( !class_exists( "RichSnippets" ) )
 				  'meta' => array('target' => '_blank'),
 				) );
 			}
-		}
-		function frontend_style() {
-			wp_register_style( 'bsf_style', plugins_url('/css/style.css', __FILE__) );
-			wp_enqueue_style('bsf_style');
-		}
+		}	
 		function register_custom_menu_page() 
 		{
 			require_once(plugin_dir_path( __FILE__ ).'admin/index.php');
