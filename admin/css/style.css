@@ -200,3 +200,6 @@ max-width: 180px !important;
 .bsf_media_status>img {
 	width: 180px !important;
 }
+td > div.star {
+	height: 32px;
+}

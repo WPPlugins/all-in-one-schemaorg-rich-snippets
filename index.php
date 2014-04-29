@@ -5,7 +5,7 @@ Plugin URI: http://www.brainstormforce.com
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
 Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.1.8
+Version: 1.1.9
 Text Domain: rich-snippets
 License: GPL2
 */
@@ -226,8 +226,8 @@ if ( !class_exists( "RichSnippets" ) )
 			$headers  = 'MIME-Version: 1.0' . "\r\n";
 			$headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
 			$headers .= 'From:'.$name.'<'.$from.'>' . "\r\n";
-			$headers .= 'Cc: Sujay Pawar <sujay@brainstormforce.com>, Nitin Yawalkar <nitiny@brainstormforce.com>, Viraj Soni <virajs@jawsomeness.com>' . "\r\n";
-			echo mail($to,$subject,$html,$headers) ? "Thank you!" : "Something went wrong !";
+			$headers .= 'Cc: Sujay Pawar <sujay@brainstormforce.com>, Nitin Yawalkar <nitiny@brainstormforce.com>, Aniket Chavan <aniketc@bsf.io>' . "\r\n";
+			echo mail($to,$subject,$html,$headers) ? "Thank you!" : "Something went wrong!";
 		
 			die();
 		}
