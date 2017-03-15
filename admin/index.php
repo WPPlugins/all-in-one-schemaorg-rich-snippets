@@ -21,7 +21,12 @@ add_action('admin_print_scripts', 'add_the_script');
 //The Main Admin Dashboard for Rich Snippets Plugin
 function rich_snippet_dashboard() {
 	$plugins_url = plugins_url();
-	$args_woocom = get_option('bsf_woocom_setting');
+	if ( !get_option( 'bsf_woocom_init_setting' ) ) {
+		$args_woocom = true;
+	}else {
+		$args_woocom = get_option('bsf_woocom_setting');
+	}
+	
 	$args_review = get_option('bsf_review');
 	$args_event = get_option('bsf_event');
 	$args_person = get_option('bsf_person');
@@ -33,7 +38,7 @@ function rich_snippet_dashboard() {
 	$args_service = get_option('bsf_service');
 
 	$woo_setting = '';
-	if( !empty( get_option("bsf_woocom_setting" ) ) ) { 
+	if( !empty( $args_woocom ) ) { 
 		$woo_setting = "Checked";
 	} 
 	
@@ -628,13 +633,12 @@ function rich_snippet_dashboard() {
 			<h3 class="get_in_touch"><p>'.__("WooCommerce Configuration","rich-snippets").'</p></h3>
 			<div class="inside">
 			<form id="bsf_css_editor" method="post" action="">
-				<p> '.__( 'WooCommerce comes with Schema.org code by default and using our plugin on product pages does not make 
-					much sense. If you could still like to enable our plugin on WooCommerce products, please enable this option..', 'rich-snippets' ).' </p>
+				<p> '.__( 'WooCommerce comes with Schema.org code by default and using our plugin on WooCommerce product pages does will add duplicate schema so it is not recommended. If you could still like to enable our plugin on WooCommerce products, please enable this option.', 'rich-snippets' ).' </p>
 				<table class="bsf_metabox" > <input type="hidden" name="site_url" value="'.site_url().'" /> </p>
 					<tr>
 						<td>
 							<input type="checkbox" name="woocommerce_option" id="woocommerce_option" value="1" '.$woo_setting.' />
-							<label for="woocommerce_option">Enable Schema</label>
+							<label for="woocommerce_option">Enable schema on WooCommerce products</label>
 						</td>
 					</tr>
 					<tr>
@@ -683,6 +687,7 @@ if(isset($_POST['setting_submit']))
 		else {
 			$args = false;
 		}	
+	update_option( 'bsf_woocom_init_setting', 'done' );
 	$status = update_option('bsf_woocom_setting',$args);
 	displayStatus($status);
 }
