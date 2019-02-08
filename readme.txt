@@ -2,9 +2,9 @@
 Contributors: brainstormforce, yawalkarm
 Donate link: http://www.brainstormforce.com
 Tags: Review, Event, People, Product, Recipe, Software Application, Video, Article, rdfa, rich snippet, schema.org, schema, microdata, microformat, SERP, Google, Yahoo, Bing
-Requires at least: 3.5
-Tested up to: 3.9.1
-Stable tag: 1.1.9
+Requires at least: 3.7
+Tested up to: 4.0.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Boost CTR. Improve SEO & Rankings. Supports most of the content type. Works perfectly with Google, Bing, Yahoo & Facebook.
@@ -111,6 +111,11 @@ Review, Event, People, Product, Recipe, Software Application, Video, Articles et
 4. Test the post or page URL in Google Rich Snippets Testing
 
 == Changelog ==
+
+= 1.2.0 =
+* Improvement: WordPress 4.0 compatibility
+* Fixed: Colorpicker breaking other plugins colorpicker settings.
+
 = 1.1.9 =
 * Fixed: Image uploading in meta issue resolved.
 * Fixed: Compatibility with WordPress 3.9

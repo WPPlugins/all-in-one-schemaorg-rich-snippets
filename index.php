@@ -5,12 +5,10 @@ Plugin URI: http://www.brainstormforce.com
 Author: Brainstorm Force
 Author URI: http://www.brainstormforce.com
 Description: The All in One Rich Snippets gives the power to the blog author to control the rich snippets to be shown in the search results by the search engines.
-Version: 1.1.9
+Version: 1.2.0
 Text Domain: rich-snippets
 License: GPL2
 */
-?>
-<?php
 /*  Copyright 2013 All in One Rich Snippets (email : nitiny@brainstormforce.com)
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License, version 2, as 
@@ -23,8 +21,6 @@ License: GPL2
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
-?>
-<?php
 if ( !class_exists( "RichSnippets" ) )
 {
 	class RichSnippets
